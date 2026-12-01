@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid" style="font-family:'final'";>
+        <div class="box">T</div>
+        <div class="box">H</div>
+        <div class="box">A</div>
+        <div class="box">T</div>
+        <div class="box">S</div>
+        <div class="box">H</div>
+        <div class="box">A</div>
+        <div class="box">D</div>
+        <div class="box">O</div>
+        <div class="box">W</div>
+        <div class="box">,</div>
+        <div class="box">M</div>
+        <div class="box">Y</div>
+        <div class="box">L</div>
+        <div class="box">I</div>
+        <div class="box">K</div>
+        <div class="box">E</div>
+        <div class="box">N</div>
+        <div class="box">E</div>
+        <div class="box">S</div>
+        <div class="box">S</div>
+        <div class="box">,</div>
+        <div class="box">T</div>
+        <div class="box">H</div>
+        <div class="box">A</div>
+        <div class="box">T</div>
+        <div class="box">G</div>
+        <div class="box">O</div>
+        <div class="box">E</div>
+        <div class="box">S</div>
+        <div class="box">T</div>
+        <div class="box">O</div>
+        <div class="box">A</div>
+        <div class="box">N</div>
+        <div class="box">D</div>
+        <div class="box">F</div>
+        <div class="box">R</div>
+         <div class="box">O</div>
+
+
+
+    </div>
+
+    <div class="grid2"style="font-family:'stitch'";>
+        <div class="box">H </div>
+        <div class="box">E </div>
+        <div class="box">L </div>
+        <div class="box">L </div>
+        <div class="box">O </div>
+        <div class="box">H </div>
+        <div class="box">A </div>
+        <div class="box">B </div>
+        <div class="box">C </div>
+        <div class="box">D </div>
+        <div class="box">F </div>
+        <div class="box">E </div>
+        <div class="box">G </div>
+        <div class="box">I </div>
+        <div class="box">J </div>
+        <div class="box">K </div>
+        <div class="box">L </div>
+        <div class="box">M </div>
+        <div class="box">N </div>
+        <div class="box">P </div>
+
+    </div>
+</body>
+
+<script>
+    
+
+    function ChangeFontSize(){
+        const boxes = document.querySelectorAll('.grid .box');
+        boxes.forEach((box) => {
+            let num= Math.floor(Math.random() * (80-20+1)) + 20;
+
+            
+            box.style.fontSize = num+"px";
+        })
+    }
+    setTimeout(ChangeFontSize,2000);
+    ChangeFontSize();
+   
+
+</script>
+</html>

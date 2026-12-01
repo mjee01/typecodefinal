@@ -1,0 +1,73 @@
+
+ @font-face {
+      font-family: 'stitch';
+      src: url('STITCH.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'final';
+      src: url('TCFINALVF.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+.grid{
+    height: 400px;
+    width: 400px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction:row;
+    row-gap:0;
+    justify-content: start;
+    align-content: start;
+    align-items: start;
+    gap: 0px;
+    background-color: bisque;
+    margin: 0;
+    padding: 0;
+}
+.grid2{
+    height: 200px;
+    width: 600px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction:row;
+    row-gap:0;
+    justify-content: start;
+    align-content: start;
+    align-items: start;
+    gap: 0px;
+    background-color: bisque;
+    margin: 0;
+    padding: 0;
+    font-variation-settings: "CHAN" 0;
+   
+}
+.grid2 .box{
+     font-size:80px;
+     font-variation-settings: "CHAN" 0;
+     color:darkmagenta;
+}
+.box{
+   font-size:30px;
+    background-color: papayawhip;
+    margin: 0;
+    padding: 0;
+    flex-basis:fit-content;
+    max-height:fit-content;
+    color:cornflowerblue;
+    
+
+}
+.grid2 .box:hover {
+  cursor: pointer;
+  animation-name: stitchR;
+  animation-duration: 3s;
+}
+
+@keyframes stitchR {
+  from {font-variation-settings: "CHAN" 0;}
+  to {font-variation-settings: "CHAN" 400;}
+}
