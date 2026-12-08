@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <div class="BodyGrid">
+
+ 
     <div class="grid" style="font-family:'final'";>
         <div class="box">T</div>
         <div class="box">H</div>
@@ -74,10 +78,20 @@
         <div class="box">P </div>
 
     </div>
+
+    <div id="grid3" class="grid3" style="font-family: 'stitch';"></div>
+    <div class="grid4">THIS IS GRID FOUR</div>
+    <div class="grid5">THIS IS GRID FIVE</div>
+   
+
+</div>
+
+
+
 </body>
 
 <script>
-    
+    ChangeFontSize();
 
     function ChangeFontSize(){
         const boxes = document.querySelectorAll('.grid .box');
@@ -88,9 +102,67 @@
             box.style.fontSize = num+"px";
         })
     }
-    setTimeout(ChangeFontSize,2000);
-    ChangeFontSize();
-   
+    setTimeout(ChangeFontSize,1000);
 
+  
+    
+    const PHRASE = "WHEN YOU READ THESE, I, THAT WAS VISIBLE, AM BECOME INVISIBLE; NOW IT IS YOU, COMPACT, VISIBLE, REALIZING MY POEMS, SEEKING ME; FANCYING HOW HAPPY YOU WERE, IF I COULD BE WITH YOU, AND BECOME YOUR COMRADE; BE IT AS IF I WERE WITH YOU. (BE NOT TOO CERTAIN BUT I AM NOW WITH YOU.)";
+
+
+    const gridthree = document.getElementById('grid3');
+
+    const measureCtx = document.createElement('canvas').getContext('2d');
+
+function fitLetters() {
+    const pad = 3;
+    measureCtx.font = "100px stitch";
+
+    gridthree.querySelectorAll('.box').forEach((box) => {
+        const span = box.firstElementChild;
+        const m = measureCtx.measureText(span.textContent);
+
+        // ink rectangle, in the span's own coordinates (span is 100px tall, line-height 1)
+        const halfLeading = (100 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+        const baseline = halfLeading + m.fontBoundingBoxAscent;
+        const x0 = -m.actualBoundingBoxLeft;
+        const x1 = m.actualBoundingBoxRight;
+        const y0 = baseline - m.actualBoundingBoxAscent;
+        const y1 = baseline + m.actualBoundingBoxDescent;
+
+        if (x1 - x0 <= 0 || y1 - y0 <= 0) return; // nothing to draw
+
+        const w = Math.max(box.clientWidth - pad * 2, 1);
+        const h = Math.max(box.clientHeight - pad * 2, 1);
+        const sx = w / (x1 - x0);
+        const sy = h / (y1 - y0);
+
+        span.style.transform =
+            `translate(${pad - x0 * sx}px, ${pad - y0 * sy}px) scale(${sx}, ${sy})`;
+    });
+}
+
+    function renderRandomGrid(minCols = 6, maxCols = 10) {
+        const cols = Math.floor(Math.random() * (maxCols - minCols + 1)) + minCols;
+        gridthree.style.setProperty('--cols', cols);
+
+        gridthree.innerHTML = '';
+        Array.from(PHRASE).forEach((char) => {
+            const box = document.createElement('div');
+            box.className = 'box';
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            box.appendChild(span);
+            gridthree.appendChild(box);
+        });
+        fitLetters();
+    }
+
+    window.addEventListener('resize', fitLetters);
+
+    // wait for the font to load so measurements are correct
+    document.fonts.ready.then(() => renderRandomGrid());
 </script>
 </html>
+
+
+

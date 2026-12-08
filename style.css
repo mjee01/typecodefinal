@@ -13,6 +13,22 @@
       font-style: normal;
     }
 
+    @font-face {
+      font-family: 'Dstitch';
+      src: url('stitchdirections.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .BodyGrid{
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: start;
+      
+    }
+
 .grid{
     height: 400px;
     width: 400px;
@@ -52,7 +68,7 @@
 }
 .box{
    font-size:30px;
-    background-color: papayawhip;
+    
     margin: 0;
     padding: 0;
     flex-basis:fit-content;
@@ -70,4 +86,44 @@
 @keyframes stitchR {
   from {font-variation-settings: "CHAN" 0;}
   to {font-variation-settings: "CHAN" 400;}
+}
+
+.grid3 .box {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-height: none;        /* cancels the base .box fit-content rule */
+  min-height: 80px;        /* gives each box a real size */
+  padding: 0;
+  flex-basis: auto;
+  font-variation-settings: "CHAN" 100;
+  color: rgb(156, 35, 101);
+  border: solid 2px rgb(142, 212, 221);
+}
+.grid3 .box span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 100px;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+.grid3 {
+  flex-grow: 0;
+  
+  display: grid;
+  
+  width: 40%;
+  grid-template-columns: repeat(var(--cols, 5), 1fr);
+  grid-auto-rows: 1fr;
+}
+.grid4{
+  font-size: 60px;
+  font-family: 'Dstitch';
+}
+.grid5{
+  font-size: 60px;
+  font-family: 'Dstitch';
+  font-variation-settings: "CHAN" 200;
 }
