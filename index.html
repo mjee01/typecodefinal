@@ -84,6 +84,31 @@
     <div class="grid5">THIS IS GRID FIVE</div>
    
 
+    <div class="grid6">
+        <div class="A">
+            <p class="color1">M</p>
+            <p class="color2">A</p>
+            <p class="color1">Y</p>
+            <p class="color2">A</p>
+        </div>
+       
+
+        <div class="B">
+            <p class="color2">A</p>
+            <p class="color1">N</p>
+            <p class="color2">G</p>
+            <p class="color1">E</p>
+    
+        </div>
+     
+    
+        <div class="C"> 
+            <p class="color1">L</p>
+            <p class="color2">O</p>
+            <p class="color1">U</p></div>
+
+    </div>
+
 </div>
 
 
@@ -102,7 +127,7 @@
             box.style.fontSize = num+"px";
         })
     }
-    setTimeout(ChangeFontSize,1000);
+    //setTimeout(ChangeFontSize,1000);
 
   
     
@@ -141,7 +166,7 @@ function fitLetters() {
     });
 }
 
-    function renderRandomGrid(minCols = 6, maxCols = 10) {
+    function renderRandomGrid(minCols = 10, maxCols = 15) {
         const cols = Math.floor(Math.random() * (maxCols - minCols + 1)) + minCols;
         gridthree.style.setProperty('--cols', cols);
 
@@ -154,13 +179,13 @@ function fitLetters() {
             box.appendChild(span);
             gridthree.appendChild(box);
         });
-        fitLetters();
+        //fitLetters();
     }
 
-    window.addEventListener('resize', fitLetters);
+    //window.addEventListener('resize', fitLetters);
 
     // wait for the font to load so measurements are correct
-    document.fonts.ready.then(() => renderRandomGrid());
+    //document.fonts.ready.then(() => renderRandomGrid());
 </script>
 </html>
 
