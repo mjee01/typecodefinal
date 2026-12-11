@@ -11,7 +11,7 @@
     <div class="BodyGrid">
 
  
-    <div class="grid" style="font-family:'final'";>
+    <div class="grid" style="font-family:'stitch'";>
         <div class="box">T</div>
         <div class="box">H</div>
         <div class="box">A</div>
@@ -56,26 +56,20 @@
     </div>
 
     <div class="grid2"style="font-family:'stitch'";>
+        <div class="box">T </div>
         <div class="box">H </div>
         <div class="box">E </div>
-        <div class="box">L </div>
-        <div class="box">L </div>
-        <div class="box">O </div>
-        <div class="box">H </div>
-        <div class="box">A </div>
-        <div class="box">B </div>
-        <div class="box">C </div>
-        <div class="box">D </div>
-        <div class="box">F </div>
+        <div class="box"> </div>
+        <div class="box">T </div>
         <div class="box">E </div>
-        <div class="box">G </div>
-        <div class="box">I </div>
-        <div class="box">J </div>
-        <div class="box">K </div>
         <div class="box">L </div>
-        <div class="box">M </div>
-        <div class="box">N </div>
+        <div class="box">E </div>
         <div class="box">P </div>
+        <div class="box">H </div>
+        <div class="box">O </div>
+        <div class="box">N </div>
+        <div class="box">E </div>
+       
 
     </div>
 
@@ -105,7 +99,11 @@
         <div class="C"> 
             <p class="color1">L</p>
             <p class="color2">O</p>
-            <p class="color1">U</p></div>
+            <p class="color1">U</p>
+            <p class="color2"> </p>
+         
+        
+        </div>
 
     </div>
 
@@ -131,7 +129,7 @@
 
   
     
-    const PHRASE = "WHEN YOU READ THESE, I, THAT WAS VISIBLE, AM BECOME INVISIBLE; NOW IT IS YOU, COMPACT, VISIBLE, REALIZING MY POEMS, SEEKING ME; FANCYING HOW HAPPY YOU WERE, IF I COULD BE WITH YOU, AND BECOME YOUR COMRADE; BE IT AS IF I WERE WITH YOU. (BE NOT TOO CERTAIN BUT I AM NOW WITH YOU.)";
+    const PHRASE = "IT TATS THE DAY, CROCHETING OTHER PEOPLE'S LIVES IN NEAT ARRANGEMENTS, IGNORING ME, BUSY WITH THE HEMMING OF STRANGERS' OVERLONG AFFAIRS OR THE DARNING OF MY NEIGHBORS' WORN-OUT DREAMS.";
 
 
     const gridthree = document.getElementById('grid3');
@@ -179,13 +177,13 @@ function fitLetters() {
             box.appendChild(span);
             gridthree.appendChild(box);
         });
-        //fitLetters();
+        fitLetters();
     }
 
-    //window.addEventListener('resize', fitLetters);
+    window.addEventListener('resize', fitLetters);
 
     // wait for the font to load so measurements are correct
-    //document.fonts.ready.then(() => renderRandomGrid());
+    document.fonts.ready.then(() => renderRandomGrid());
 </script>
 </html>
 
