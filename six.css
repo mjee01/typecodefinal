@@ -35,6 +35,10 @@
         padding:10px;
         height:fit-content;
         width: fit-content;
+        align-items: center;
+        justify-content:space-around;
+        max-height:100vh;
+        overflow-y:clip;
         
     
     }
