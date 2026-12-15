@@ -7,23 +7,248 @@
       font-style: normal;
     }
 
-.grid{
-    grid-template-columns: 1fr 2fr 1fr;
+    
+
+    @font-face {
+      font-family: 'Dstitch';
+      src: url('stitchdirections.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+     @font-face {
+      font-family: 'test';
+      src: url('test.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+body{
+background: linear-gradient(rgb(63, 65, 57), rgb(50, 53, 49));
 }
 
 .main{
-    grid-column-start:2;
-    display:flex;
-    flex-direction: row;
-    justify-items: center;
-    align-items: center;
-    gap: 10px;
+
+    
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    height:100vh;
+    box-sizing: border-box;
+  margin:0;
+  padding:0;
+  overflow-y: clip;
+  padding:10px;
+  animation-delay: 2s;
+
 }
 
-.box{
-    padding: 10px;
-    font-size: 70px;
-    font-family: 'final';
+.gridone{
+    grid-column: 1/2;
+    position: relative;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+   box-sizing:border-box;
+   justify-content: space-between;
+   min-height:100%;
+}
+.grid15{
+   position:relative;
+  
+    padding:20px;
+    padding-bottom:100px;
+   font-family: 'test';
+  
+}
+
+.grid15 a{
+     position: absolute;
+  
+    z-index:1;
+    font-variation-settings:"CHAN" 100;
+    font-size:120px;
+    font-weight:500;
     
-    border: solid 2px black;
+    text-decoration:none;
+    
+    padding:0;
+    margin:0;
+    color:rgb(135, 227, 221);
+}
+
+.main a:hover {
+  cursor: pointer;
+  color: #f9c32d;
+  animation: flipS 3s ease forwards;
+
+}
+
+
+.main div:has(> a:hover) h1 {
+  
+  color: #f9c32d;
+ 
+}
+
+
+
+
+
+.grid15 h1{
+    position: absolute;
+    z-index:1;
+     transform-origin:left;
+    animation: bleed3 10s steps(10) forwards;
+    font-variation-settings:"CHAN" 100;
+    color:rgb(107, 86, 115);
+   
+}
+.grid15 h2{
+   z-index:0;
+    color:rgb(77, 155, 128);
+   position: absolute;
+     transform-origin:left;
+    animation: bleed4 11s linear forwards;
+    font-variation-settings:"CHAN" 100;
+  
+}
+
+.gridtwo{
+    grid-column: 2;
+    position: relative;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;    
+    justify-content:center;
+   
+}
+.gridthree{
+    grid-column: 3;
+    position: relative;
+    padding:10px;
+     display:flex;
+    flex-direction:column;
+    align-items: center;    
+    justify-content:center;
+   
+}
+
+
+a{
+     position: absolute;
+   top:0px;
+    z-index:1;
+    font-family: 'test';
+    font-size:110px;
+    font-weight:500;
+    font-variation-settings:"CHAN" 0;
+    text-decoration:none;
+    color:rgb(245, 71, 126);
+    padding:0;
+    margin:0;
+}
+.gridtwo a{
+   position: absolute;
+    top:30vh;
+    transform-origin:top;
+    color:rgb(72, 187, 160);
+     
+}
+.gridtwo h1{
+    position: absolute;
+    top:30vh;
+     transform-origin: top;
+      color:rgb(152, 127, 150);
+}
+.gridtwo h2{
+   position: absolute;
+    top:30vh;
+     transform-origin: top;
+     color:rgb(178, 144, 159);
+}
+
+.gridthree a{
+    position: absolute;
+    top:10vh;
+    transform-origin:top;
+    color:rgb(207, 230, 88)
+}
+.gridthree h1{
+     position: absolute;
+    top:10vh;
+     transform-origin: top;
+      color:rgb(165, 189, 159)
+}
+.gridthree h2{
+    position: absolute;
+    top:10vh;
+     transform-origin: top;
+     color:rgb(146, 159, 118)
+}
+
+
+
+
+h1{
+    position: absolute;
+    top:0px;
+     z-index:1;
+     font-family: 'test';
+    font-size:110px;
+    font-weight:100;
+    font-variation-settings:"CHAN" 0;
+    text-decoration:none;
+    color:rgb(63, 126, 146);
+    padding:0;
+    margin:0;
+
+    transform-origin:top;
+    animation: bleed 10s steps(10) forwards;
+}
+
+h2{
+    position: absolute;
+    top:0px;
+     z-index:-1;
+     font-family: 'test';
+    font-size:110px;
+    font-weight:100;
+    font-variation-settings:"CHAN" 0;
+    text-decoration:none;
+    color:rgb(63, 126, 146);
+    padding:0;
+    margin:0;
+      transform-origin:top;
+    animation: bleed2 11s linear forwards;
+
+   
+}
+
+@keyframes flipS {
+  from {font-variation-settings: "CHAN" 0;}
+  to {font-variation-settings: "CHAN" 100;}
+}
+@keyframes flipD {
+  from {font-variation-settings: "CHAN" 100;}
+  to {font-variation-settings: "CHAN" 0;}
+}
+@keyframes bleed {
+  from {transform: scaleY(1) translateY(0);}
+  to {transform: scaleY(7.6) translateY(-15px);}
+}
+@keyframes bleed2 {
+  0% {transform: scaleY(1); }
+  100% {transform: scaleY(3) translateX(5px);}
+   
+}
+@keyframes bleed3 {
+  from {transform: scaleX(1); }
+  to {transform: scaleX(5) translateX(-5px);}
+}
+
+@keyframes bleed4 {
+    0% {transform: scaleX(1); }
+  100% {transform: scaleX(5) translateX(5px);}
+   
 }
